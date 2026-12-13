@@ -1,0 +1,181 @@
+# ContractLens risk rules (phase 1)
+# ------------------------------------------------------------------
+# The model only FINDS clauses. These rules decide how risky each one is.
+# Edit this file to change tiers; no code change or retraining needed.
+#
+# tier:      High | Medium | Low | Info   (Info = contract details, not scored)
+# why:       plain-language reason shown to the reviewer
+# escalate:  optional regex checks on the clause text that can RAISE the tier
+#            (they never lower it)
+
+tier_weights: {High: 10, Medium: 5, Low: 1, Info: 0}
+
+default:
+  tier: Low
+  why: "Clause found. Review if it matters for this deal."
+
+categories:
+  # ---- contract details (shown, not scored)
+  Document Name:   {tier: Info, why: "Title of the agreement."}
+  Parties:         {tier: Info, why: "Who is bound by the agreement."}
+  Agreement Date:  {tier: Info, why: "Date the agreement was signed."}
+  Effective Date:  {tier: Info, why: "Date the obligations start."}
+  Expiration Date: {tier: Info, why: "Date the agreement ends."}
+  Governing Law:   {tier: Info, why: "Which law and courts apply; check it is a jurisdiction you can work with."}
+
+  # ---- liability and money
+  Uncapped Liability:
+    tier: High
+    why: "A party's liability has no upper limit, so a single claim could exceed the value of the deal."
+  Cap On Liability:
+    tier: Low
+    why: "Liability is limited. Check the cap amount and what is excluded from it."
+    escalate:
+      - pattern: "(shall not|in no event).{0,60}exclud|except(ing)? (for )?(gross negligence|wilful|willful|fraud|indemnif|breach of confidentiality)"
+        tier: Medium
+        why: "Liability is capped, but with carve-outs. The excluded items may still be unlimited."
+  Liquidated Damages:
+    tier: High
+    why: "A fixed amount is payable on breach or delay, whatever the actual loss."
+  Minimum Commitment:
+    tier: Medium
+    why: "A minimum purchase or payment is required even if it is not needed."
+  Revenue/Profit Sharing:
+    tier: Medium
+    why: "Part of revenue or profit must be shared. Check how it is calculated and audited."
+  Price Restrictions:
+    tier: Medium
+    why: "Limits on changing prices."
+  Most Favored Nation:
+    tier: Medium
+    why: "You must match better terms given to anyone else."
+  Insurance:
+    tier: Low
+    why: "Insurance must be maintained. Check the required cover and amounts."
+
+  # ---- termination and renewal
+  Termination For Convenience:
+    tier: Medium
+    why: "A party can end the agreement without cause. Check who holds this right and the notice period."
+    escalate:
+      - pattern: "(immediately|without (any )?(prior )?notice|\\b([1-9]|1[0-4]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen)\\s*(\\(\\w+\\)\\s*)?(business |calendar |working )?days)"
+        tier: High
+        why: "The agreement can be ended without cause on very short or no notice."
+  Renewal Term:
+    tier: Low
+    why: "The agreement can be renewed."
+    escalate:
+      - pattern: "automatic(ally)?\\s+renew|shall\\s+renew|deemed\\s+(to\\s+be\\s+)?renewed|successive"
+        tier: Medium
+        why: "The agreement renews automatically unless someone gives notice in time."
+  Notice Period To Terminate Renewal:
+    tier: Medium
+    why: "Notice must be given by a deadline to stop renewal. Missing it locks you in for another term."
+  Post-Termination Services:
+    tier: Low
+    why: "Obligations continue after the agreement ends."
+
+  # ---- restrictions on business
+  Non-Compete:
+    tier: High
+    why: "Restricts a party from competing or working with competitors."
+  Exclusivity:
+    tier: High
+    why: "One party must deal only with the other, or cannot deal with others."
+  No-Solicit Of Customers:
+    tier: Medium
+    why: "Restricts approaching the other party's customers."
+  No-Solicit Of Employees:
+    tier: Medium
+    why: "Restricts hiring the other party's employees."
+  Non-Disparagement:
+    tier: Low
+    why: "Restricts negative statements about the other party."
+  Competitive Restriction Exception:
+    tier: Low
+    why: "Exceptions to a competition restriction."
+  Volume Restriction:
+    tier: Medium
+    why: "Limits on quantity or usage."
+  Rofr/Rofo/Rofn:
+    tier: Medium
+    why: "A right of first refusal, offer or negotiation limits who you can deal with."
+  Covenant Not To Sue:
+    tier: Medium
+    why: "A party gives up the right to sue on certain matters."
+
+  # ---- assignment and control
+  Anti-Assignment:
+    tier: Medium
+    why: "The agreement cannot be transferred without consent. This matters in a sale or restructuring."
+  Change Of Control:
+    tier: Medium
+    why: "A merger or change in ownership can trigger termination or consent rights."
+
+  # ---- intellectual property
+  Ip Ownership Assignment:
+    tier: High
+    why: "Ownership of intellectual property is transferred. Check exactly what is assigned and to whom."
+  Joint Ip Ownership:
+    tier: Medium
+    why: "IP is owned jointly, which can limit how either party uses it."
+  License Grant:                     {tier: Low, why: "A licence is granted. Check its scope."}
+  Non-Transferable License:          {tier: Low, why: "The licence cannot be transferred."}
+  Affiliate License-Licensor:        {tier: Low, why: "Licence covers the licensor's affiliates."}
+  Affiliate License-Licensee:        {tier: Low, why: "Licence covers the licensee's affiliates."}
+  Unlimited/All-You-Can-Eat-License: {tier: Medium, why: "Unlimited licence use is granted."}
+  Irrevocable Or Perpetual License:  {tier: Medium, why: "The licence cannot be taken back or never ends."}
+  Source Code Escrow:                {tier: Low, why: "Source code is held in escrow."}
+
+  # ---- other
+  Audit Rights:
+    tier: Medium
+    why: "The other party may inspect your books or records."
+  Warranty Duration:
+    tier: Low
+    why: "Length of the warranty period."
+  Third Party Beneficiary:
+    tier: Low
+    why: "Someone outside the contract may be able to enforce it."
+
+# Clauses each contract type is expected to contain.
+# If one is checked and not found, a missing-clause warning is raised.
+contract_types:
+  general:
+    label: "General commercial agreement"
+    expected: [Parties, Governing Law, Cap On Liability, Expiration Date]
+  service:
+    label: "Service / vendor agreement"
+    expected: [Parties, Governing Law, Cap On Liability, Expiration Date, Insurance, Termination For Convenience]
+  license:
+    label: "Licence / software agreement"
+    expected: [Parties, Governing Law, Cap On Liability, Ip Ownership Assignment, Expiration Date]
+  distribution:
+    label: "Supply / distribution agreement"
+    expected: [Parties, Governing Law, Cap On Liability, Expiration Date, Insurance, Anti-Assignment]
+
+missing:
+  Cap On Liability:
+    tier: High
+    why: "No limit on liability was found, so exposure may be unlimited."
+  Governing Law:
+    tier: Medium
+    why: "No governing-law clause was found, so it is unclear which law and courts apply."
+  Expiration Date:
+    tier: Low
+    why: "No end date or term was found."
+  Insurance:
+    tier: Medium
+    why: "No insurance requirement was found for the service provider."
+  Termination For Convenience:
+    tier: Low
+    why: "No right to end the agreement without cause was found."
+  Ip Ownership Assignment:
+    tier: Medium
+    why: "It is not stated who owns the intellectual property created or licensed."
+  Anti-Assignment:
+    tier: Low
+    why: "Nothing stops the other party from transferring the agreement."
+  Parties:
+    tier: Low
+    why: "The parties could not be identified."

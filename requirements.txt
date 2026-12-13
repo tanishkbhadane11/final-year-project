@@ -1,0 +1,11 @@
+# ContractLens phase-1 build. Python 3.10, 3.11 or 3.12.
+torch>=2.1
+transformers>=4.40
+sentencepiece
+protobuf
+tokenizers
+numpy
+pandas
+pyyaml
+pymupdf
+streamlit>=1.33

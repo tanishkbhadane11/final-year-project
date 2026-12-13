@@ -1,0 +1,52 @@
+MASTER SERVICES AGREEMENT
+
+This Master Services Agreement (the "Agreement") is entered into on 1 August 2026 (the "Effective Date") by and between Northwind Retail Private Limited, a company incorporated under the Companies Act, 2013, having its registered office at Pune, Maharashtra ("Client"), and Bluepeak Software Solutions LLP, a limited liability partnership having its office at Bengaluru, Karnataka ("Service Provider").
+
+1. SERVICES
+1.1 The Service Provider shall design, develop and maintain an inventory management application for the Client as described in Schedule A (the "Services").
+1.2 The Service Provider shall assign qualified personnel and shall perform the Services in a professional manner consistent with industry practice.
+
+2. FEES AND PAYMENT
+2.1 The Client shall pay the Service Provider a monthly fee of INR 4,50,000 plus applicable taxes.
+2.2 Invoices shall be raised on the first business day of each month and are payable within thirty (30) days of receipt.
+2.3 The Client shall purchase a minimum of 1,200 support hours in each contract year, whether or not such hours are used.
+
+3. TERM AND RENEWAL
+3.1 This Agreement shall commence on the Effective Date and continue for an initial term of twelve (12) months.
+3.2 Thereafter, this Agreement shall automatically renew for successive periods of twelve (12) months unless either party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.
+
+4. TERMINATION
+4.1 The Service Provider may terminate this Agreement for any reason or no reason by giving seven (7) days' written notice to the Client.
+4.2 Either party may terminate this Agreement immediately if the other party commits a material breach that is not cured within fifteen (15) days of written notice.
+
+5. INTELLECTUAL PROPERTY
+5.1 All software, documentation, designs and other deliverables created by the Service Provider under this Agreement, and all intellectual property rights in them, shall vest in and are hereby assigned to the Service Provider, and the Client shall receive a non-exclusive, non-transferable licence to use the deliverables for its internal business purposes only.
+
+6. CONFIDENTIALITY
+6.1 Each party shall keep confidential all non-public information received from the other party and shall not disclose it to any third party without prior written consent.
+
+7. LIABILITY AND INDEMNITY
+7.1 The Client shall indemnify and hold harmless the Service Provider against all claims, losses, damages and expenses arising out of the Client's use of the deliverables, without any limit as to amount.
+7.2 Nothing in this Agreement shall limit or exclude the liability of the Client for any loss suffered by the Service Provider.
+
+8. DELAYS
+8.1 If the Client delays payment of any invoice by more than fifteen (15) days, the Client shall pay liquidated damages of two percent (2%) of the invoice value for each week of delay.
+
+9. NON-COMPETE AND NON-SOLICITATION
+9.1 During the term of this Agreement and for a period of two (2) years thereafter, the Client shall not engage any other vendor to develop software that competes with the deliverables.
+9.2 During the term and for twelve (12) months thereafter, neither party shall solicit or hire any employee of the other party.
+
+10. ASSIGNMENT
+10.1 The Client shall not assign or transfer this Agreement or any of its rights under it without the prior written consent of the Service Provider. The Service Provider may assign this Agreement to any of its affiliates without the Client's consent.
+
+11. AUDIT
+11.1 The Service Provider may, on five (5) days' notice, inspect and audit the Client's systems and records to verify compliance with the licence granted under Clause 5.
+
+12. GOVERNING LAW AND DISPUTES
+12.1 This Agreement shall be governed by and construed in accordance with the laws of India.
+12.2 Any dispute arising out of this Agreement shall be referred to arbitration by a sole arbitrator appointed by the Service Provider, seated in Bengaluru.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement on the date first written above.
+
+For Northwind Retail Private Limited          For Bluepeak Software Solutions LLP
+Authorised Signatory                           Authorised Signatory
